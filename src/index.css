@@ -1,0 +1,597 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Insta360-inspired dark obsidian + cool slate + signature yellow + ROCKTECH royal blue */
+  --color-obsidian: #050608;
+  --color-carbon: #0b0e12;
+  --color-slate-deep: #11171f;
+  --color-slate-panel: #161e28;
+  --color-slate-line: rgba(255, 255, 255, 0.1);
+  --color-brand-yellow: #f8d30f;
+  --color-brand-yellow-hover: #ffe138;
+  --color-brand-blue: #006bc6;
+  --color-brand-sky: #38a5ff;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #050608;
+    color: #f8fafc;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  html.light {
+    background-color: #f9faff;
+    color: #0a0d14;
+  }
+
+  body {
+    margin: 0;
+    background-color: inherit;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+}
+
+/* Signature Insta360 dark volumetric hero backdrop */
+.hero-volumetric {
+  background:
+    radial-gradient(60% 70% at 74% 48%, rgba(72, 114, 148, 0.32) 0%, rgba(28, 41, 52, 0.22) 45%, rgba(7, 9, 13, 0) 78%),
+    radial-gradient(42% 55% at 22% 18%, rgba(56, 165, 255, 0.08) 0%, rgba(0, 0, 0, 0) 70%),
+    linear-gradient(135deg, #0b1015 0%, #17212b 48%, #0a0e13 100%);
+}
+
+/* Signature Light Mode pastel lavender/pink/blue mesh backdrop (inspired by user reference) */
+.hero-light-pastel {
+  background:
+    radial-gradient(52% 62% at 6% 18%, rgba(232, 200, 255, 0.65) 0%, rgba(248, 224, 245, 0.32) 42%, rgba(255, 255, 255, 0) 75%),
+    radial-gradient(45% 55% at 14% 72%, rgba(252, 218, 240, 0.45) 0%, rgba(255, 255, 255, 0) 70%),
+    radial-gradient(45% 50% at 88% 20%, rgba(212, 232, 255, 0.55) 0%, rgba(255, 255, 255, 0) 72%),
+    radial-gradient(38% 45% at 92% 85%, rgba(236, 226, 255, 0.48) 0%, rgba(255, 255, 255, 0) 72%),
+    linear-gradient(180deg, #fafaff 0%, #ffffff 55%, #f7f4ff 100%);
+}
+
+/* Floating 3D glossy violet-indigo sphere ornament for Light Mode Hero */
+.light-orb-primary {
+  background: radial-gradient(circle at 32% 28%, #a699ff 0%, #6c5ce7 42%, #4a39d8 78%, #3224a6 100%);
+  box-shadow:
+    0 28px 50px -14px rgba(82, 65, 212, 0.38),
+    inset -12px -16px 24px rgba(34, 22, 128, 0.35),
+    inset 10px 10px 22px rgba(255, 255, 255, 0.38);
+}
+
+.light-orb-secondary {
+  background: radial-gradient(circle at 32% 28%, #7ecbff 0%, #2488f5 48%, #0058c2 85%);
+  box-shadow:
+    0 22px 42px -14px rgba(0, 103, 213, 0.32),
+    inset -8px -10px 18px rgba(0, 48, 128, 0.32),
+    inset 8px 8px 18px rgba(255, 255, 255, 0.42);
+}
+
+/* Additional per-page glossy 3D orb palettes (Light Mode) */
+.light-orb-blue {
+  background: radial-gradient(circle at 32% 28%, #93c5fd 0%, #2563eb 48%, #1d4ed8 85%);
+  box-shadow: 0 26px 48px -14px rgba(37, 99, 235, 0.38), inset -10px -14px 22px rgba(23, 37, 84, 0.32), inset 9px 9px 20px rgba(255, 255, 255, 0.42);
+}
+.light-orb-cyan {
+  background: radial-gradient(circle at 32% 28%, #a5f3fc 0%, #06b6d4 48%, #0e7490 88%);
+  box-shadow: 0 24px 42px -14px rgba(6, 182, 212, 0.36), inset -8px -12px 18px rgba(8, 51, 68, 0.3), inset 8px 8px 18px rgba(255, 255, 255, 0.45);
+}
+.light-orb-emerald {
+  background: radial-gradient(circle at 32% 28%, #6ee7b7 0%, #10b981 48%, #047857 88%);
+  box-shadow: 0 26px 48px -14px rgba(16, 185, 129, 0.36), inset -10px -14px 22px rgba(6, 78, 59, 0.32), inset 9px 9px 20px rgba(255, 255, 255, 0.42);
+}
+.light-orb-teal {
+  background: radial-gradient(circle at 32% 28%, #99f6e4 0%, #14b8a6 48%, #0f766e 88%);
+  box-shadow: 0 24px 42px -14px rgba(20, 184, 166, 0.34), inset -8px -12px 18px rgba(17, 94, 89, 0.32), inset 8px 8px 18px rgba(255, 255, 255, 0.42);
+}
+.light-orb-rose {
+  background: radial-gradient(circle at 32% 28%, #fbcfe8 0%, #ec4899 48%, #be185d 88%);
+  box-shadow: 0 26px 48px -14px rgba(236, 72, 153, 0.36), inset -10px -14px 22px rgba(131, 24, 67, 0.32), inset 9px 9px 20px rgba(255, 255, 255, 0.44);
+}
+.light-orb-coral {
+  background: radial-gradient(circle at 32% 28%, #fed7aa 0%, #fb7185 50%, #e11d48 88%);
+  box-shadow: 0 24px 42px -14px rgba(251, 113, 133, 0.36), inset -8px -12px 18px rgba(136, 19, 55, 0.28), inset 8px 8px 18px rgba(255, 255, 255, 0.45);
+}
+.light-orb-amber {
+  background: radial-gradient(circle at 32% 28%, #fef08a 0%, #f59e0b 50%, #b45309 90%);
+  box-shadow: 0 26px 48px -14px rgba(245, 158, 11, 0.36), inset -10px -14px 22px rgba(120, 53, 15, 0.28), inset 9px 9px 20px rgba(255, 255, 255, 0.5);
+}
+.light-orb-orange {
+  background: radial-gradient(circle at 32% 28%, #ffedd5 0%, #fb923c 50%, #c2410c 90%);
+  box-shadow: 0 24px 42px -14px rgba(251, 146, 60, 0.36), inset -8px -12px 18px rgba(124, 45, 18, 0.28), inset 8px 8px 18px rgba(255, 255, 255, 0.48);
+}
+.light-orb-orchid {
+  background: radial-gradient(circle at 32% 28%, #e9d5ff 0%, #a855f7 48%, #7e22ce 88%);
+  box-shadow: 0 26px 48px -14px rgba(168, 85, 247, 0.38), inset -10px -14px 22px rgba(88, 28, 135, 0.32), inset 9px 9px 20px rgba(255, 255, 255, 0.45);
+}
+.light-orb-pink {
+  background: radial-gradient(circle at 32% 28%, #fce7f3 0%, #f472b6 48%, #db2777 88%);
+  box-shadow: 0 24px 42px -14px rgba(244, 114, 182, 0.34), inset -8px -12px 18px rgba(131, 24, 67, 0.26), inset 8px 8px 18px rgba(255, 255, 255, 0.48);
+}
+.light-orb-indigo {
+  background: radial-gradient(circle at 32% 28%, #c7d2fe 0%, #6366f1 48%, #4338ca 88%);
+  box-shadow: 0 26px 48px -14px rgba(99, 102, 241, 0.38), inset -10px -14px 22px rgba(49, 46, 129, 0.34), inset 9px 9px 20px rgba(255, 255, 255, 0.44);
+}
+.light-orb-slate {
+  background: radial-gradient(circle at 32% 28%, #e2e8f0 0%, #64748b 52%, #334155 90%);
+  box-shadow: 0 24px 42px -14px rgba(71, 85, 105, 0.32), inset -8px -12px 18px rgba(15, 23, 42, 0.3), inset 8px 8px 18px rgba(255, 255, 255, 0.48);
+}
+
+@keyframes floatOrb {
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+.animate-float-orb {
+  animation: floatOrb 6.5s ease-in-out infinite;
+}
+
+.animate-float-orb-slow {
+  animation: floatOrb 8.5s ease-in-out infinite reverse;
+}
+
+/* Glass morphism utility matching Insta360 sub-nav & secondary buttons */
+.glass-nav {
+  background: rgba(5, 6, 8, 0.88);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+html.light .glass-nav {
+  background: rgba(255, 255, 255, 0.88);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 4px 24px -16px rgba(15, 23, 42, 0.14);
+}
+
+.glass-pill {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+html.light .glass-pill {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(0, 103, 213, 0.25);
+  color: #0067d5;
+}
+
+html.light .glass-pill:hover {
+  background: #edf5ff;
+  border-color: #0067d5;
+}
+
+.glass-card {
+  background: linear-gradient(180deg, rgba(24, 33, 44, 0.65) 0%, rgba(11, 15, 21, 0.82) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(10px);
+  transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glass-card:hover {
+  border-color: rgba(56, 165, 255, 0.35);
+  box-shadow: 0 24px 60px -24px rgba(0, 107, 198, 0.35);
+}
+
+html.light .glass-card {
+  background: linear-gradient(180deg, #ffffff 0%, #f9fbff 100%);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 12px 34px -22px rgba(15, 23, 42, 0.16);
+}
+
+html.light .glass-card:hover {
+  border-color: rgba(0, 103, 213, 0.35);
+  box-shadow: 0 22px 48px -20px rgba(0, 103, 213, 0.22);
+}
+
+/* Subtle architectural grid overlay */
+.studio-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+html.light .studio-grid {
+  background-image:
+    linear-gradient(rgba(0, 103, 213, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 103, 213, 0.045) 1px, transparent 1px);
+}
+
+/* ============================================================================
+   COHESIVE LIGHT MODE OVERRIDES (leaves dark mode 100% untouched)
+   ============================================================================ */
+html.light body {
+  background-color: #f9faff;
+  color: #0a0d14;
+}
+
+html.light .hero-volumetric {
+  background:
+    radial-gradient(52% 62% at 6% 18%, rgba(232, 200, 255, 0.62) 0%, rgba(248, 224, 245, 0.28) 42%, rgba(255, 255, 255, 0) 75%),
+    radial-gradient(45% 55% at 88% 22%, rgba(212, 232, 255, 0.55) 0%, rgba(255, 255, 255, 0) 72%),
+    linear-gradient(180deg, #fafaff 0%, #f5f7ff 100%);
+}
+
+/* Main dark section backgrounds -> airy light surfaces */
+html.light .bg-\[\#050608\] {
+  background-color: #ffffff;
+}
+
+html.light .bg-\[\#080b10\],
+html.light .bg-\[\#080c12\] {
+  background-color: #f5f7fe;
+}
+
+html.light .bg-\[\#090c11\]\/98 {
+  background-color: rgba(255, 255, 255, 0.98);
+}
+
+html.light .bg-\[\#090d13\] {
+  background-color: #ffffff;
+}
+
+html.light .bg-\[\#0c1118\],
+html.light .bg-\[\#0c1118\]\/90,
+html.light .bg-\[\#0d131b\],
+html.light .bg-\[\#0d131c\],
+html.light .bg-\[\#0d141d\],
+html.light .bg-\[\#0e151d\],
+html.light .bg-\[\#0e141c\] {
+  background-color: #ffffff;
+  box-shadow: 0 10px 28px -20px rgba(15, 23, 42, 0.14);
+}
+
+html.light .bg-\[\#0e1319\]\/95 {
+  background-color: #ffffff;
+  border-color: rgba(15, 23, 42, 0.1);
+}
+
+/* Subtle dark white-alpha tiles -> cool soft slate tiles */
+html.light .bg-white\/\[0\.03\],
+html.light .bg-white\/\[0\.04\],
+html.light .bg-white\/\[0\.05\] {
+  background-color: #f3f6fc;
+}
+
+html.light .bg-white\/\[0\.06\],
+html.light .bg-white\/\[0\.07\],
+html.light .bg-white\/\[0\.08\] {
+  background-color: #eaf0fa;
+}
+
+html.light .hover\:bg-white\/\[0\.07\]:hover,
+html.light .hover\:bg-white\/\[0\.1\]:hover,
+html.light .hover\:bg-white\/\[0\.12\]:hover,
+html.light .hover\:bg-white\/\[0\.14\]:hover,
+html.light .hover\:bg-white\/\[0\.15\]:hover {
+  background-color: #dde7f7;
+}
+
+/* Borders */
+html.light .border-white\/\[0\.06\],
+html.light .border-white\/\[0\.07\],
+html.light .border-white\/\[0\.08\],
+html.light .border-white\/\[0\.09\],
+html.light .border-white\/10,
+html.light .border-white\/12,
+html.light .border-white\/15 {
+  border-color: rgba(15, 23, 42, 0.1);
+}
+
+/* Gradient cards (testimonials / about showcase / CTA band / map card) */
+html.light .from-\[\#0e151f\].to-\[\#080b10\],
+html.light .from-\[\#0e1520\].to-\[\#080c12\],
+html.light .from-\[\#090d12\].to-\[\#0d131b\],
+html.light .from-\[\#006bc6\]\/28 {
+  background-image: linear-gradient(135deg, #f3f0ff 0%, #eef5ff 55%, #ffffff 100%);
+  border-color: rgba(0, 103, 213, 0.18);
+}
+
+/* Typography in Light Mode */
+html.light .text-white {
+  color: #0b0f19;
+}
+
+html.light .text-slate-200 {
+  color: #1e293b;
+}
+
+html.light .text-slate-300 {
+  color: #334155;
+}
+
+html.light .text-slate-400 {
+  color: #475569;
+}
+
+html.light .text-slate-500 {
+  color: #64748b;
+}
+
+html.light .hover\:text-white:hover {
+  color: #0067d5;
+}
+
+/* Accent tokens shift cleanly to high-contrast royal blue in Light Mode */
+html.light .text-\[\#38a5ff\] {
+  color: #0067d5;
+}
+
+html.light .text-\[\#f8d30f\] {
+  color: #0067d5;
+}
+
+html.light .bg-\[\#f8d30f\] {
+  background-color: #0067d5 !important;
+  color: #ffffff !important;
+}
+
+html.light .bg-\[\#f8d30f\]:hover,
+html.light .hover\:bg-\[\#ffe138\]:hover {
+  background-color: #0054b0 !important;
+  color: #ffffff !important;
+}
+
+html.light .hover\:bg-\[\#f8d30f\]:hover {
+  background-color: #0067d5 !important;
+  color: #ffffff !important;
+}
+
+html.light .hover\:text-\[\#f8d30f\]:hover {
+  color: #0054b0;
+}
+
+html.light .hover\:border-\[\#f8d30f\]:hover {
+  border-color: #0067d5;
+}
+
+html.light .focus\:border-\[\#f8d30f\]:focus {
+  border-color: #0067d5;
+}
+
+html.light .bg-\[\#38a5ff\] {
+  background-color: #0067d5;
+}
+
+html.light .group:hover .group-hover\:bg-\[\#f8d30f\] {
+  background-color: #0067d5 !important;
+  color: #ffffff !important;
+  border-color: #0067d5 !important;
+}
+
+html.light .group:hover .group-hover\:text-\[\#f8d30f\] {
+  color: #0054b0 !important;
+}
+
+html.light .group:hover .group-hover\:text-\[\#38a5ff\] {
+  color: #0054b0 !important;
+}
+
+html.light .group:hover .group-hover\:text-\[\#050608\] {
+  color: #ffffff !important;
+}
+
+/* Primary white hero/modal CTA buttons -> royal blue pill look in Light Mode */
+html.light a.bg-white.text-\[\#050608\] {
+  background-color: #0067d5 !important;
+  color: #ffffff !important;
+}
+
+html.light a.bg-white.text-\[\#050608\]:hover {
+  background-color: #0054b0 !important;
+  color: #ffffff !important;
+}
+
+/* Keep crisp dark ink on white circular arrow badges inside Light Hero blue pills */
+html.light .light-orb-primary,
+html.light .light-orb-secondary {
+  pointer-events: none;
+}
+
+/* Protect elements that sit on top of dark images or solid colored buttons */
+html.light .on-dark-surface,
+html.light .on-dark-surface .text-white,
+html.light .light-keep-white {
+  color: #ffffff !important;
+}
+
+html.light .on-dark-surface .text-slate-200 {
+  color: #e2e8f0 !important;
+}
+
+html.light .on-dark-surface .bg-\[\#f8d30f\] {
+  background-color: #0067d5;
+  color: #ffffff !important;
+}
+
+html.light .tech-badge-code {
+  color: #0054b0;
+  background-image: linear-gradient(135deg, #e0eeff 0%, #f0eaff 100%);
+  border-color: rgba(0, 103, 213, 0.22);
+}
+
+/* Keep form placeholder legible on white inputs */
+html.light input::placeholder,
+html.light textarea::placeholder {
+  color: #94a3b8;
+}
+
+html.light select option {
+  background-color: #ffffff;
+  color: #0f172a;
+}
+
+/* Light mode status alert colors */
+html.light .text-emerald-200 {
+  color: #065f46;
+}
+
+html.light .text-emerald-300 {
+  color: #047857;
+}
+
+html.light .text-emerald-400 {
+  color: #059669;
+}
+
+html.light .text-rose-200 {
+  color: #9f1239;
+}
+
+html.light .text-rose-400 {
+  color: #e11d48;
+}
+
+/* Card top image overlays stay subtle & elegant in Light Mode */
+html.light .service-card-scrim,
+html.light .project-card-scrim {
+  background: linear-gradient(to top, rgba(11, 16, 26, 0.45) 0%, transparent 55%);
+}
+
+/* Footer polish in Light Mode */
+html.light footer {
+  background-color: #f4f6fc;
+  border-top-color: rgba(15, 23, 42, 0.08);
+}
+
+/* Custom slim scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #07090c;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #222c37;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #364555;
+}
+
+html.light ::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+html.light ::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+}
+
+html.light ::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Horizontal Auto-Scroll Marquee Track */
+@keyframes marqueeScroll {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+.animate-marquee {
+  animation: marqueeScroll linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-reverse {
+  animation: marqueeScroll linear infinite reverse;
+  will-change: transform;
+}
+
+@keyframes whatsappWave {
+  0% {
+    transform: scale(1);
+    opacity: 0.65;
+  }
+  100% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+
+.whatsapp-wave {
+  animation: whatsappWave 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.whatsapp-wave-delay {
+  animation: whatsappWave 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite 1.2s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-marquee-reverse,
+  .whatsapp-wave,
+  .whatsapp-wave-delay {
+    animation: none;
+  }
+}
+
+/* Hide scrollbars cleanly for horizontal carousels */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Theme-aware left/right fade masks */
+.marquee-fade-left-primary {
+  background: linear-gradient(to right, #050608 0%, rgba(5, 6, 8, 0) 100%);
+}
+.marquee-fade-right-primary {
+  background: linear-gradient(to left, #050608 0%, rgba(5, 6, 8, 0) 100%);
+}
+.marquee-fade-left-secondary {
+  background: linear-gradient(to right, #080b10 0%, rgba(8, 11, 16, 0) 100%);
+}
+.marquee-fade-right-secondary {
+  background: linear-gradient(to left, #080b10 0%, rgba(8, 11, 16, 0) 100%);
+}
+
+html.light .marquee-fade-left-primary {
+  background: linear-gradient(to right, #ffffff 0%, rgba(255, 255, 255, 0) 100%);
+}
+html.light .marquee-fade-right-primary {
+  background: linear-gradient(to left, #ffffff 0%, rgba(255, 255, 255, 0) 100%);
+}
+html.light .marquee-fade-left-secondary {
+  background: linear-gradient(to right, #f5f7fe 0%, rgba(245, 247, 254, 0) 100%);
+}
+html.light .marquee-fade-right-secondary {
+  background: linear-gradient(to left, #f5f7fe 0%, rgba(245, 247, 254, 0) 100%);
+}
+
+/* Focus visibility for accessibility */
+:focus-visible {
+  outline: 2px solid #f8d30f;
+  outline-offset: 2px;
+}
+
+html.light :focus-visible {
+  outline-color: #0067d5;
+}

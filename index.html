@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en" class="dark scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07080a" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('rocktech-theme');
+          if (t === 'light') {
+            document.documentElement.classList.remove('dark');
+            document.documentElement.classList.add('light');
+            document.documentElement.dataset.theme = 'light';
+          } else {
+            document.documentElement.classList.add('dark');
+            document.documentElement.dataset.theme = 'dark';
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Primary SEO Meta Tags -->
+    <title>ROCKTECH | Engineering Technology. Empowering Business.</title>
+    <meta
+      name="description"
+      content="ROCKTECH empowers businesses with innovative software development, web and mobile apps, AI automation, and scalable cloud solutions."
+    />
+    <meta
+      name="keywords"
+      content="ROCKTECH, software development company, web development, mobile app development, custom ERP, CRM, AI automation, cloud DevOps, AWS, React, Node.js, Python"
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://rocktech.io/" />
+
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="ROCKTECH" />
+    <meta property="og:title" content="ROCKTECH | Building Powerful Digital Solutions for a Smarter Future." />
+    <meta
+      property="og:description"
+      content="Innovative software engineering, AI automation, and scalable cloud architecture for startups, SMBs, and enterprises."
+    />
+    <meta property="og:image" content="/images/hero-visual.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="ROCKTECH | Engineering Technology. Empowering Business." />
+    <meta
+      name="twitter:description"
+      content="ROCKTECH empowers businesses with innovative software development, AI automation and scalable digital solutions."
+    />
+    <meta name="twitter:image" content="/images/hero-visual.jpg" />
+
+    <!-- Google Search Console Verification (set via env or replace content token before launch) -->
+    <!-- <meta name="google-site-verification" content="YOUR_GSC_VERIFICATION_TOKEN" /> -->
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/jpg" href="/images/rocktech-logo-original.jpg" />
+
+    <!-- Typography: Inter & Plus Jakarta Sans (clean geometric Insta360-inspired stack) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Structured Data: Organization Schema -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "ROCKTECH",
+        "slogan": "Engineering Technology. Empowering Business.",
+        "description": "Software Development & IT Services company specializing in web development, mobile applications, custom ERP/CRM software, AI automation, and cloud infrastructure.",
+        "url": "https://rocktech.io",
+        "logo": "https://rocktech.io/images/rocktech-logo-white.png",
+        "sameAs": [],
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Opp. Satyanarayana Temple",
+          "addressLocality": "Tadepalligudem",
+          "addressCountry": "IN"
+        },
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "sales",
+          "email": "hello@rocktech.io",
+          "availableLanguage": ["English"]
+        },
+        "knowsAbout": [
+          "Web Development",
+          "Mobile App Development",
+          "Custom Software Development",
+          "AI & Automation",
+          "Cloud & DevOps",
+          "UI/UX Design"
+        ]
+      }
+    </script>
+  </head>
+  <body class="bg-[#050608] text-white antialiased selection:bg-[#f8d30f] selection:text-[#050608]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
